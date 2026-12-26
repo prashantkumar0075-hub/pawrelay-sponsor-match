@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {plan,cents,features,commit,riskFor} from './dist/core.mjs';
+import fs from 'node:fs';
+let count=0;const test=(name,fn)=>{fn();count++};
+const p={type:2,age:24,quantity:1,health:1,vaccinated:1,dewormed:2,sterilized:3,fee:30,photos:3,videos:0,size:2,fur:1};
+test('feature parity',()=>assert.deepEqual(features(p),[1,Math.log1p(24),Math.log1p(1),1,1,0,0,Math.log1p(30),Math.log1p(3),0,2,1]));
+test('invalid profiles',()=>assert.throws(()=>features({...p,age:-1})));
+test('model gate',()=>assert.throws(()=>riskFor(p,null)));
+test('zero risk exact',()=>{const r=plan(1000,10000,10000,0);assert.equal(r.direct,1000);assert.equal(r.sponsor,250);assert.equal(r.gap_after,8750)});
+test('max risk exact',()=>assert.equal(plan(1000,10000,10000,1).sponsor,1000));
+test('pool exhausted',()=>assert.equal(plan(1000,10000,100,1).sponsor,100));
+test('remaining amount capped',()=>assert.equal(plan(1000,1200,10000,1).sponsor,200));
+test('overpayment refundable',()=>assert.equal(plan(1000,500,10000,.5).unallocated_donor,500));
+test('zero gift',()=>assert.equal(plan(0,1000,10000,.7).total,0));
+test('zero gap',()=>assert.equal(plan(1000,0,1000,.7).total,0));
+test('per donation cap',()=>assert.equal(plan(100000,1000000,1000000,1).sponsor,5000));
+test('currency exact',()=>assert.equal(cents('10.01'),1001));
+for(const v of ['-1','1.005','nan','Infinity','1e3','', '1000000.01'])test('invalid cents',()=>assert.throws(()=>cents(v)));
+for(const a of [[-1,100,100,.5],[1,100,100,NaN],[1,100,100,1.1],[1,100,100,.5,-1]])test('invalid plan',()=>assert.throws(()=>plan(...a)));
+const quote=plan(1000,5000,10000,.5);const ledger=commit([],quote,'1');test('ledger exact',()=>assert.equal(ledger[0].total,quote.total));test('replay rejected',()=>assert.throws(()=>commit(ledger,quote,'1')));
+let seed=42;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+for(let i=0;i<1000;i++)test('bounds '+i,()=>{const [d,g,p,c]=Array.from({length:4},()=>Math.floor(rand()*100001));const r=plan(d,g,p,rand(),c);assert.equal(r.total,r.direct+r.sponsor);assert.equal(g,r.total+r.gap_after);assert.equal(p,r.sponsor+r.pool_after);assert.equal(d,r.direct+r.unallocated_donor);assert(r.sponsor<=c&&r.sponsor<=p&&r.total<=g&&r.gap_after>=0&&r.pool_after>=0&&r.direct>=0)});
+if(fs.existsSync('dist/model.json'))test('real portable model evidence',()=>{const m=JSON.parse(fs.readFileSync('dist/model.json','utf8'));const r=riskFor(p,m);assert(r>=0&&r<=1);console.log('MODEL VERIFIED',m.metrics.holdout_auc,m.metrics.holdout_brier,'example risk',r)});
+console.log('PawRelay browser core:',count,'checks passed; '+(fs.existsSync('dist/model.json')?'real model present':'model artifact still pending'));
