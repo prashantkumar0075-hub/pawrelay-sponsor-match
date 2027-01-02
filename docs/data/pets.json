@@ -1,0 +1,191 @@
+[
+ {
+  "id": "678d21531",
+  "name": "Dash",
+  "type": 1,
+  "age": 36,
+  "wait": 0.801,
+  "scores": [
+   38.8,
+   43.1,
+   39.6,
+   37.0
+  ],
+  "photos": [
+   "photos/dash-1.jpg",
+   "photos/dash-2.jpg",
+   "photos/dash-3.jpg",
+   "photos/dash-4.jpg"
+  ],
+  "upright": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "id": "76a045292",
+  "name": "Bruce",
+  "type": 1,
+  "age": 6,
+  "wait": 0.661,
+  "scores": [
+   38.6,
+   38.7,
+   35.2,
+   36.6
+  ],
+  "photos": [
+   "photos/bruce-1.jpg",
+   "photos/bruce-2.jpg",
+   "photos/bruce-3.jpg",
+   "photos/bruce-4.jpg"
+  ],
+  "upright": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "19f5a15ab",
+  "name": "Mimi",
+  "type": 1,
+  "age": 4,
+  "wait": 0.661,
+  "scores": [
+   39.1,
+   30.9,
+   35.1,
+   37.3
+  ],
+  "photos": [
+   "photos/mimi-1.jpg",
+   "photos/mimi-2.jpg",
+   "photos/mimi-3.jpg",
+   "photos/mimi-4.jpg"
+  ],
+  "upright": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "id": "b91ac808b",
+  "name": "Boo",
+  "type": 2,
+  "age": 7,
+  "wait": 0.65,
+  "scores": [
+   23.8,
+   26.6,
+   15.2,
+   20.1
+  ],
+  "photos": [
+   "photos/boo-1.jpg",
+   "photos/boo-2.jpg",
+   "photos/boo-3.jpg",
+   "photos/boo-4.jpg"
+  ],
+  "upright": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "707b0c535",
+  "name": "Awesome",
+  "type": 1,
+  "age": 27,
+  "wait": 0.597,
+  "scores": [
+   44.3,
+   36.0,
+   48.4,
+   42.0
+  ],
+  "photos": [
+   "photos/awesome-1.jpg",
+   "photos/awesome-2.jpg",
+   "photos/awesome-3.jpg",
+   "photos/awesome-4.jpg"
+  ],
+  "upright": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "0ea337520",
+  "name": "Tang Tang",
+  "type": 2,
+  "age": 48,
+  "wait": 0.54,
+  "scores": [
+   39.2,
+   37.9,
+   39.8,
+   36.4
+  ],
+  "photos": [
+   "photos/tangtang-1.jpg",
+   "photos/tangtang-2.jpg",
+   "photos/tangtang-3.jpg",
+   "photos/tangtang-4.jpg"
+  ],
+  "upright": [
+   0,
+   2
+  ]
+ },
+ {
+  "id": "c52b99ee2",
+  "name": "Cleopatra",
+  "type": 2,
+  "age": 13,
+  "wait": 0.432,
+  "scores": [
+   43.4,
+   43.1,
+   24.7,
+   30.2
+  ],
+  "photos": [
+   "photos/cleopatra-1.jpg",
+   "photos/cleopatra-2.jpg",
+   "photos/cleopatra-3.jpg",
+   "photos/cleopatra-4.jpg"
+  ],
+  "upright": [
+   1
+  ]
+ },
+ {
+  "id": "8e8965ae1",
+  "name": "Carrot Plapi",
+  "type": 2,
+  "age": 12,
+  "wait": 0.415,
+  "scores": [
+   38.3,
+   44.9,
+   43.5,
+   30.4
+  ],
+  "photos": [
+   "photos/carrot-1.jpg",
+   "photos/carrot-2.jpg",
+   "photos/carrot-3.jpg",
+   "photos/carrot-4.jpg"
+  ],
+  "upright": [
+   2
+  ]
+ }
+]
