@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PawRelay: pick the better photo, feed a waiting pet</title>
+<meta name="description" content="A one-minute photo game that finds each waiting pet its best cover photo and turns real attention into food money.">
+<meta name="theme-color" content="#0e3f46">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the game</a>
+<header class="top">
+  <a class="brand" href="#play"><img src="icon.svg" alt="" width="34" height="34">PawRelay</a>
+  <nav aria-label="Main"><a href="#play">Play</a><a href="#add">Add a pet</a><a href="#coach">Photo coach</a><a href="#money">Money</a><a href="#proof">Proof</a></nav>
+</header>
+<main id="main" tabindex="-1"><p class="loading">Getting the pets ready…</p></main>
+<footer><p>Practice money only. No card is asked for and nothing is charged. Pet photos and profiles: PetFinder.my, from its Kaggle datasets. Independent contest entry, not run by PetFinder.my.</p></footer>
+<div id="say" class="sr" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<noscript><p class="loading">PawRelay needs JavaScript, because the game and its photo model run on your own device.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
